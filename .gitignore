@@ -1,0 +1,17 @@
+# API anahtarları ve gizli bilgiler
+.env
+
+# Sanal ortam
+venv/
+
+# Veritabanı (internetten otomatik oluşturuluyor)
+restaurant.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
