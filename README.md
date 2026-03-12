@@ -1,44 +1,44 @@
 # 🤖 AI Data Analyst
 
-Doğal dilde sorulan soruları otomatik olarak SQL sorgusuna çevirip veritabanından sonuç getiren yapay zeka destekli veri analiz aracı.
+An AI-powered data analysis tool that converts natural language questions into SQL queries and retrieves results from a database — no coding required.
 
-## 🎯 Proje Amacı
+## 🎯 Purpose
 
-"En çok bahşiş hangi gün verildi?" gibi sıradan bir Türkçe ya da İngilizce soruyu yazarak veritabanınızı sorgulamanızı sağlar. Kod bilgisi gerektirmez.
+Ask questions like *"Which day had the highest average tip?"* in plain English and get instant answers from your database.
 
-## 🛠️ Teknoloji Yığını
+## 🛠️ Tech Stack
 
-| Katman | Teknoloji |
-|--------|-----------|
-| Arayüz | [Streamlit](https://streamlit.io/) |
-| AI Orkestrasyon | [LangChain](https://www.langchain.com/) |
-| Dil Modeli | [Google Gemini 1.5 Flash](https://deepmind.google/technologies/gemini/) |
-| Veritabanı | SQLite (`restaurant.db`) |
-| Veri Seti | [Seaborn Tips Dataset](https://github.com/mwaskom/seaborn-data) |
+| Layer | Technology |
+|-------|------------|
+| UI | [Streamlit](https://streamlit.io/) |
+| AI Orchestration | [LangChain](https://www.langchain.com/) |
+| Language Model | [Google Gemini 2.5 Flash](https://deepmind.google/technologies/gemini/) |
+| Database | SQLite (`restaurant.db`) |
+| Dataset | [Seaborn Tips Dataset](https://github.com/mwaskom/seaborn-data) |
 
-## 📁 Dosya Yapısı
+## 📁 Project Structure
 
 ```
 AI_Analist/
-├── app.py              # Ana uygulama (Streamlit arayüzü + SQL Agent)
-├── data_setup.py       # Veriyi internetten çekip SQLite'a aktarır
-├── requirements.txt    # Python bağımlılıkları
-├── .env                # API anahtarları (GitHub'a gönderilmez!)
-├── .env.example        # .env şablonu (paylaşılabilir)
-├── .gitignore          # Git dışında tutulacak dosyalar
-├── SPRINT.md           # Proje görev listesi
-└── restaurant.db       # Otomatik oluşturulan SQLite veritabanı
+├── app.py              # Main application (Streamlit UI + SQL Agent)
+├── data_setup.py       # Fetches data from the web and saves to SQLite
+├── requirements.txt    # Python dependencies
+├── .env                # API keys (never pushed to GitHub!)
+├── .env.example        # .env template (safe to share)
+├── .gitignore          # Files excluded from git
+├── SPRINT.md           # Project task list
+└── restaurant.db       # Auto-generated SQLite database
 ```
 
-## 🚀 Kurulum
+## 🚀 Getting Started
 
-### 1. Depoyu Klonla
+### 1. Clone the repository
 ```bash
-git clone <repo-url>
-cd AI_Analist
+git clone https://github.com/ArdaSarioglu26/AI-Analyst.git
+cd AI-Analyst
 ```
 
-### 2. Sanal Ortam Oluştur ve Aktifleştir
+### 2. Create and activate a virtual environment
 
 **Windows (PowerShell):**
 ```powershell
@@ -47,47 +47,37 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows (CMD):**
-```cmd
-python -m venv venv
-venv\Scripts\activate.bat
-```
-
 **macOS / Linux:**
 ```bash
 python -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Bağımlılıkları Yükle
+### 3. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. API Anahtarını Ayarla
-`.env.example` dosyasını kopyalayarak `.env` oluştur:
+### 4. Set up your API key
+Copy the template and add your key:
 ```bash
 cp .env.example .env
 ```
-`.env` dosyasını aç ve `GOOGLE_API_KEY` değerini kendi anahtarınla değiştir.
-
-> Google Gemini API anahtarı için: [Google AI Studio](https://aistudio.google.com/app/apikey)
-
-### 5. Veritabanını Oluştur
-```bash
-python data_setup.py
+Open `.env` and replace the placeholder with your actual key:
+```
+GOOGLE_API_KEY=your_google_api_key_here
 ```
 
-### 6. Uygulamayı Başlat
+> Get a free Gemini API key at: [Google AI Studio](https://aistudio.google.com/app/apikey)
+
+### 5. Run the application
 ```bash
 streamlit run app.py
 ```
 
-Tarayıcında `http://localhost:8501` adresi otomatik açılacaktır.
+The app will open automatically at `http://localhost:8501`.
 
-## 💡 Örnek Sorgular
-
-Arayüzdeki metin kutusuna şunları yazabilirsiniz:
+## 💡 Example Questions
 
 - `What is the average tip per day?`
 - `Who tips more, males or females?`
@@ -95,43 +85,30 @@ Arayüzdeki metin kutusuna şunları yazabilirsiniz:
 - `How many smokers are in the dataset?`
 - `What day had the most total sales?`
 
-## 🗄️ Veritabanı Şeması
+## 🗄️ Database Schema
 
-**Tablo: `sales`**
+**Table: `sales`**
 
-| Sütun | Tip | Açıklama |
-|-------|-----|----------|
-| `total_bill` | REAL | Toplam hesap tutarı |
-| `tip` | REAL | Verilen bahşiş miktarı |
-| `sex` | TEXT | Müşteri cinsiyeti (Male/Female) |
-| `smoker` | TEXT | Sigara içen mi? (Yes/No) |
-| `day` | TEXT | Gün (Sun, Sat, Thur, Fri) |
-| `time` | TEXT | Öğün (Lunch/Dinner) |
-| `size` | INTEGER | Masadaki kişi sayısı |
+| Column | Type | Description |
+|--------|------|-------------|
+| `total_bill` | REAL | Total bill amount |
+| `tip` | REAL | Tip amount |
+| `sex` | TEXT | Customer gender (Male/Female) |
+| `smoker` | TEXT | Smoker? (Yes/No) |
+| `day` | TEXT | Day of week (Sun, Sat, Thur, Fri) |
+| `time` | TEXT | Meal time (Lunch/Dinner) |
+| `size` | INTEGER | Party size |
 
-## ⚙️ Çevre Değişkenleri
+## ⚙️ Environment Variables
 
-| Değişken | Açıklama |
-|----------|----------|
-| `GOOGLE_API_KEY` | Google Gemini API anahtarı |
+| Variable | Description |
+|----------|-------------|
+| `GOOGLE_API_KEY` | Google Gemini API key |
 
-## 🐛 Bilinen Sorunlar ve Çözümleri
+## 🗺️ Roadmap
 
-**PowerShell ExecutionPolicy Hatası:**
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
+See [SPRINT.md](SPRINT.md) for the full task list.
 
-**`restaurant.db` bulunamadı hatası:**
-```bash
-python data_setup.py
-```
-komutunu çalıştırarak veritabanını yeniden oluştur.
+## 📄 License
 
-## 🗺️ Yol Haritası
-
-Detaylı görev listesi için [SPRINT.md](SPRINT.md) dosyasına bakın.
-
-## 📄 Lisans
-
-Bu proje eğitim amaçlı geliştirilmiştir.
+This project is built for educational purposes.
